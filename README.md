@@ -10,15 +10,27 @@ Custom nodes for taking generated meshes to a 3D print slicer.
 
 ## Workflow
 
-`workflows/pixal3d-direct3d-ultratex.json` takes one image to a textured, watertight mesh: background removal -> Crop Image to Mask (Native Size) -> MoGe (fov and normal map) -> Pixal3D coarse shape -> Direct3D-V3 at 1024 (the 1536 stage is bypassed) -> Remesh Mesh (`solid`) -> Decimate Mesh -> Clean Mesh -> UV unwrap -> UltraTex texture, with the crop at render size as UltraTex's reference. Its Model Links note lists every model, where it goes and which ones the graph does not load. Open it from the workflow menu, then pick your image in Load Image.
+`workflows/pixal3d-direct3d-ultratex.json` takes one image to a textured, watertight mesh: background removal -> Crop Image to Mask (Native Size) -> MoGe (fov and normal map) -> Pixal3D coarse shape -> Direct3D-V3 at 1024 (the 1536 stage is bypassed) -> Remesh Mesh (`solid`) -> Decimate Mesh -> Clean Mesh -> UV unwrap -> UltraTex texture, with the crop at render size as UltraTex's reference. Its Model Links note lists every model, where it goes and which ones the graph does not load. Open it from the workflow menu (see Install), then pick your image in Load Image.
 
 ## Install
 
-Clone into `ComfyUI/custom_nodes/`, then install the requirements into the ComfyUI environment:
+Run these from the ComfyUI folder (the one containing `main.py`), with ComfyUI's Python environment active.
+
+Clone the nodes into `custom_nodes`:
+
+    git clone https://github.com/bentay85/ComfyUI-3DPrintNodes custom_nodes/ComfyUI-3DPrintNodes
+
+Install the requirements into the same environment:
 
     uv pip install -r custom_nodes/ComfyUI-3DPrintNodes/requirements.txt
 
-Restart ComfyUI.
+Without uv, use `python -m pip install -r custom_nodes/ComfyUI-3DPrintNodes/requirements.txt`.
+
+To have the workflow in ComfyUI's workflow menu, copy it into your user workflows:
+
+    cp custom_nodes/ComfyUI-3DPrintNodes/workflows/pixal3d-direct3d-ultratex.json user/default/workflows/
+
+Or drag the file onto the ComfyUI canvas. Then restart ComfyUI.
 
 ## Notes
 
