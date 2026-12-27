@@ -1,0 +1,13 @@
+[project]
+name = "print-nodes-3d"
+version = "1.0.0"
+description = "Take generated meshes to a 3D print slicer: watertight cleanup, OBJ export with filament colors, STL export, and Pixal3D helpers."
+license = { file = "LICENSE" }
+dependencies = ["pymeshfix", "scipy"]
+
+[project.urls]
+Repository = "https://github.com/bentay85/ComfyUI-3DPrintNodes"
+
+[tool.comfy]
+PublisherId = "pixelmuseai"
+DisplayName = "3D Print Nodes"
